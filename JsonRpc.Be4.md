@@ -629,7 +629,7 @@ For tx object, See [be4_getTransactionByHash](#be4_gettransactionbyhash)
 **Example**
 ~~~js
 // Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
+curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionsByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
 
 // result if 2nd parameter is true
 {
