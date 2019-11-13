@@ -694,7 +694,7 @@ For tx object, See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
 **Example**
 ~~~js
 // Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionsByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
 
 // result if 2nd parameter is true
 {
