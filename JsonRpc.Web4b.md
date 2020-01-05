@@ -1,30 +1,30 @@
 # Bryllite JSON-RPC for Web4b
   
 [JSON](https://json.org) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
-  
+
 [JSON-RPC](https://jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON (RFC 4627) as data format.
-  
-### JSON-RPC Endpoint
+
+## JSON-RPC Endpoint
 Default JSON-RPC endpoints:
 
 | Service | URL 
 |------|-------
-| Be4 | http://localhost:4742 
-| Cyprus | http://localhost:4742
-| PoA | http://localhost:9034
-  
-### Hex value encoding
+| Be4 | http://localhost:9627 
+| Cyprus | http://localhost:9627
+| PoA | http://localhost:4742
+
+## Hex value encoding
 At present there are two key datatypes that are passed over JSON: unformatted byte arrays and quantities. Both are passed with a hex encoding, however with different requirements to formatting:
   
 When encoding QUANTITIES (integers, numbers): encode as hex, prefix with "0x", the most compact representation (slight exception: zero should be represented as "0x00"). 
 Examples:
-* 0x41 (65 in decimal)
-* 0x0400 (1024 in decimal)
-* WRONG: 0x (should always have at least one digit - zero is "0x00")
-* WRONG: 0x400 (hex string shoud be even digit - valid is "0x0400")
-* WRONG: ff (must be prefixed 0x)
+* `0x41` (`65` in decimal)
+* `0x0400` (`1024` in decimal)
+* WRONG: `0x` (should always have at least two digit - zero is `0x00`)
+* WRONG: `0x400` (hex string shoud be even digit - valid is `0x0400`)
+* WRONG: `ff` (must be prefixed `0x`)
   
-### The Default block parameter
+## The Default block parameter
 The following methods have an extra default block parameter:
 * [be4_getBalance](#be4_getbalance)
 * [be4_getTransactionCount](#be4_gettransactioncount)
@@ -40,16 +40,28 @@ The following options are possible for the defaultBlock parameter:
 * `String "latest"` - for the latest mined block
 * `String "pending"` - for the pending state/transactions
   
-### Curl Examples Explained
+## Curl Examples Explained
 The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
   
-The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:4742
-  
-### JSON-RPC methods
+The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:9627
+
+## JSON-RPC Methods
+
+### WEB4B API (4)
 * [web4b_getVersion](#web4b_getversion)
 * [web4b_getTime](#web4b_gettime)
 * [web4b_sha3](#web4b_sha3)
 * [web4b_mining](#web4b_mining)
+
+### NET API (6)
+* [net_listening](#net_listening)
+* [net_getAuthoprizedRootHash](#net_getauthorizedroothash)
+* [net_getAuthorizedPeers](#net_getauthorizedpeers)
+* [net_getAuthorizedCount](#net_getauthorizedcount)
+* [net_addPeer](#net_addpeer)
+* [net_removePeer](#net_removepeer)
+
+### BE4 API (15)
 * [be4_coinbase](#be4_coinbase)
 * [be4_blockNumber](#be4_blocknumber)
 * [be4_getBalance](#be4_getbalance)
@@ -60,11 +72,13 @@ The examples also do not include the URL/IP & port combination which must be the
 * [be4_getBlockByHash](#be4_getblockbyhash)
 * [be4_getBlockByNumber](#be4_getblockbynumber)
 * [be4_getTransactionByHash](#be4_gettransactionbyhash)
-* [be4_getTransactionsByAddress](#be4_gettransactionsbyaddress)
 * [be4_getTransactionByBlockHashAndIndex](#be4_gettransactionbyblockhashandindex)
 * [be4_getTransactionByBlockNumberAndIndex](#be4_gettransactionbyblocknumberandindex)
 * [be4_getTransactionReceipt](#be4_gettransactionreceipt)
 * [be4_pendingtransactions](#be4_pendingtransactions)
+* [be4_getTransactionsByAddress](#be4_gettransactionsbyaddress)
+
+### CYPRUS API (19)
 * [cyprus_coinbase](#cyprus_coinbase)
 * [cyprus_blockNumber](#cyprus_blocknumber)
 * [cyprus_getBalance](#cyprus_getbalance)
@@ -73,120 +87,127 @@ The examples also do not include the URL/IP & port combination which must be the
 * [cyprus_getTransactionCountByUid](#cyprus_gettransactioncountbyuid)
 * [cyprus_getBlockTransactionCountByHash](#cyprus_getblocktransactioncountbyhash)
 * [cyprus_getBlockTransactionCountByNumber](#cyprus_getblocktransactioncountbynumber)
-* [cyprus_sendTransferTransaction](#cyprus_sendtransfertransaction)
-* [cyprus_sendWithdrawTransaction](#cyprus_sendwithdrawtransaction)
+* [cyprus_sendRawTransaction](#cyprus_sendrawtransaction)
+* [cyprus_sendRawTransfer](#cyprus_sendrawtransfer)
+* [cyprus_sendRawWithdraw](#cyprus_sendrawwithdraw)
 * [cyprus_getBlockByHash](#cyprus_getblockbyhash)
 * [cyprus_getBlockByNumber](#cyprus_getblockbynumber)
 * [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
-* [cyprus_getTransactionsByAddress](#cyprus_gettransactionsbyaddress)
-* [cyprus_getTransactionsByUid](#cyprus_gettransactionsbyuid)
 * [cyprus_getTransactionByBlockHashAndIndex](#cyprus_gettransactionbyblockhashandindex)
 * [cyprus_getTransactionByBlockNumberAndIndex](#cyprus_gettransactionbyblocknumberandindex)
 * [cyprus_getTransactionReceipt](#cyprus_gettransactionreceipt)
+* [cyprus_getTransactionsByAddress](#cyprus_gettransactionsbyaddress)
+* [cyprus_getTransactionsByUid](#cyprus_gettransactionsbyuid)
+
+### CYPRUS MISC API (5)
 * [cyprus_getUserKeyExportToken](#cyprus_getuserkeyexporttoken)
 * [cyprus_getUserKey](#cyprus_getuserkey)
 * [cyprus_getPoATokenSeed](#cyprus_getpoatokenseed)
 * [cyprus_getAddressByUid](#cyprus_getaddressbyuid)
 * [cyprus_getUidByAddress](#cyprus_getuidbyaddress)
 
+### POA API (1)
+* [poa_response](#poa_response)
 
-## JSON RPC API Reference
-___
-#### web4b_getVersion
+## JSON RPC API References
+
+### web4b_getVersion
 Returns the current node version.
-  
+
 **Parameters**
-none
-  
+None
+
 **Returns**
-`String` - The current version.
-  
+`String` - The current version
+
 **Example**
 ~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_getVersion", "params": [], "id": 67}'
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_getVersion", "params": [], "id": 32}'
 
-// Result
+// response
 {
-    "id": 67,
-    "jsonrpc": "2.0",
-    "result": ["web4b/0.5.4"]
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [
+    "web4b/0.6"
+  ]
 }
 ~~~
-  
-___
-#### web4b_getTime
+***
+
+### web4b_getTime
 Returns the current node time. See [Unix Epoch Time](https://www.epochconverter.com/clock)
-  
+
 **Parameters**
-none
-  
+None
+
 **Returns**
-`QUANTITY` - Unix Epoch time in milliseconds.
-  
+`QUANTITY` - Hex string of unix epoch time in milliseconds.
+
 **Example**
 ~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_getTime", "params": [], "id": 0}'
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_getTime", "params": [], "id": 32}'
 
-// Result
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [
+    "0x016f6fe9fdc8"    // 1,578,130,603,464 (2020년 January 4일 Saturday AM 9:36:43.464)
+  ]
+}
+~~~
+***
+
+### web4b_sha3
+Returns `Keccak-256` (*not* the standardized `SHA3-256`) of the given data.
+
+**Parameters**
+1. `DATA` - Hex string of the data to convert into a SHA3 hash.
+
+**Example Parameters**
+~~~js
+"params":[
+    "0x68656c6c6f20776f726c64"
+]
+~~~
+
+**Returns**
+`DATA` - Hex string of the SHA3 result of the given data.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_sha3", "params": ["0x68656c6c6f20776f726c64"], "id": 0}'
+
+// response
 {
   "jsonrpc": "2.0",
   "id": 0,
   "result": [
-    "0x016de85e3c8e"    // 1571561553038
+    "0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
   ]
 }
 ~~~
-  
-___
-#### web4b_sha3
-Returns Keccak-256 (*not* the standardized SHA3-256) of the given data.
-  
-**Parameters**
-1. `DATA` - the data to convert into a SHA3 hash.
-  
-**Example Parameters**
-~~~js
-"params": [
-    "0x68656c6c6f20776f726c64"
-]
-~~~
-  
-**Returns**
-`DATA` - The SHA3 result of the given data. ( should be hex string )
-  
-**Example**
-~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_sha3", "params": ["0x68656c6c6f20776f726c64"], "id": 64}'
-  
-// Result
-{
-    "id":64,
-    "jsonrpc": "2.0",
-    "result":[
-        "0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
-    ]
-}
-~~~
+***
 
-___
-#### web4b_mining
+### web4b_mining
 Returns `true` if node is actively mining new blocks.
 
 **Parameters**
-none
+None
 
-**Returns**
+**Retruns**
 `Boolean` - returns `true` of the node is mining, otherwise `false`.
 
 **Example**
 ~~~js
-// Request
+// request
 curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_mining", "params": [], "id": 0}'
 
-// Result
+// response
 {
   "jsonrpc": "2.0",
   "id": 0,
@@ -195,9 +216,185 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "web4b_mining", "params": [], 
   ]
 }
 ~~~
+***
 
-___
-#### be4_coinbase
+### net_listening
+Returns `true` if node is listening on `BCP` port.
+
+**Parameters**
+None
+
+**Retruns**
+`Boolean` - returns `true` of the node is listening on `BCP` port, otherwise `false`.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_listening", "params": [], "id": 0}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "result": [
+    true
+  ]
+}
+~~~
+***
+
+### net_getAuthorizedPeersRootHash
+Returns authorized peers root hash.
+
+**Parameters**
+None
+
+**Retruns**
+`DATA` - Hex string of authorized peers root hash
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_getAuthorizedPeersRootHash", "params": [], "id": 0}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [
+    "0xe235933bcacd7f464c4c4a9a7875dbaefc6d36a233eef318048c8ecb6adecb99"
+  ]
+}
+~~~
+***
+
+### net_getAuthorizedPeers
+Returns authorized peers.
+
+**Parameters**
+1. `DATA` - Hex string of authorized peers root hash.
+
+**Retruns**
+`Array` - Array of authorized peers enode.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_getAuthorizedPeers", "params": ["0xe235933bcacd7f464c4c4a9a7875dbaefc6d36a233eef318048c8ecb6adecb99"], "id": 0}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "result": [
+    "enode://0x02cae79e5203828cd869aebcf79b6257c687accf06540012a19ddc9549b385ce9e@eu-central.static.bryllite.com:8451/?rpcport=9627&q=static",
+    "enode://0x034932efd3d424042945ad10c228d4eb903f9a266049aec69f91598c54e8f047a8@asia-east.static.bryllite.com:8451/?rpcport=9627&q=static",
+    "enode://0x0363cfe2d20f2e9faadf0c23beb5b0b1f410f8e8a35293e0d72e6f437a086e7d45@us-east.static.bryllite.com:8451/?rpcport=9627&q=static"
+  ]
+}
+~~~
+***
+
+### net_getAuthorizedPeersCount
+Returns authorized peers count.
+
+**Parameters**
+None.
+
+**Retruns**
+`DATA` - Hex string of authorized peers count.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_getAuthorizedPeersCount", "params": [], "id": 0}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "result": [
+    "0x03"
+  ]
+}
+~~~
+***
+
+### net_addPeer
+Append peer's enode in authorized peers.
+
+**Parameters**
+1. `DATA` - Hex string of timestamp in seconds.
+1. `String` - enode of peer to append.
+1. `DATA` - Hex string of signature signed by node key.
+
+**Example Parameters**
+~~~js
+params: [
+    '0x5e119e6b',
+    'enode://0x0363cfe2d20f2e9faadf0c23beb5b0b1f410f8e8a35293e0d72e6f437a086e7d45@us-east.static.bryllite.com:8451/?rpcport=9627&q=static',
+    '0xdad7b6baf280ef8bf98e9a33fc19230820cd0ea4459210ddb8e821eed1df9d62'
+]
+~~~
+
+**Retruns**
+1. `Boolean` - Result of request.
+1. `String` - Hex string of authorized peers root hash or error message if request failed.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_addPeer", "params":[{see above}], "id": 0}'
+
+// response
+{
+    "jsonrpc": "2.0",
+    "id": 0,
+    "result": [
+        true, "0xe235933bcacd7f464c4c4a9a7875dbaefc6d36a233eef318048c8ecb6adecb99"
+    ]
+}
+~~~
+***
+
+### net_removePeer
+Remove peer's enode in authorized peers.
+
+**Parameters**
+1. `DATA` - Hex string of timestamp in seconds.
+1. `String` - enode of peer to remove.
+1. `DATA` - Hex string of signature signed by node key.
+
+**Example Parameters**
+~~~js
+params: [
+    '0x5e119e6b',
+    'enode://0x0363cfe2d20f2e9faadf0c23beb5b0b1f410f8e8a35293e0d72e6f437a086e7d45@us-east.static.bryllite.com:8451/?rpcport=9627&q=static',
+    '0xdad7b6baf280ef8bf98e9a33fc19230820cd0ea4459210ddb8e821eed1df9d62'
+]
+~~~
+
+**Retruns**
+1. `Boolean` - Result of request.
+1. `String` - Hex string of authorized peers root hash or error message if request failed.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "net_removePeer", "params":[{see above}], "id": 0}'
+
+// response
+{
+    "jsonrpc": "2.0",
+    "id": 0,
+    "result": [
+        true, "0xe235933bcacd7f464c4c4a9a7875dbaefc6d36a233eef318048c8ecb6adecb99"
+    ]
+}
+~~~
+***
+
+### be4_coinbase
 Returns the node coinbase address.
 
 **Parameters**
@@ -220,9 +417,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_coinbase", "params": [], 
   ]
 }
 ~~~
+***
 
-___
-#### be4_blockNumber
+### be4_blockNumber
 Returns the number of most recent block.
 
 **Parameters**
@@ -245,9 +442,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_blockNumber", "params": [
   ]
 }
 ~~~
+***
 
-___
-#### be4_getBalance
+### be4_getBalance
 Returns the balance of the account of given address.
 
 **Parameters**
@@ -278,9 +475,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getBalance", "params": ["
   ]
 }
 ~~~
+***
 
-___
-#### be4_getTransactionCount
+### be4_getTransactionCount
 Returns the number of transactions *sent* from an address. a.k.a `nonce`
 
 **Parameters**
@@ -311,9 +508,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionCount", "pa
   ]
 }
 ~~~
+***
 
-___
-#### be4_getBlockTransactionCountByHash
+### be4_getBlockTransactionCountByHash
 Returns the number of transactions in a block matching the given block hash.
 
 **Parameters**
@@ -343,14 +540,13 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getBlockTransactionCountB
   ]
 }
 ~~~
+***
 
-___
-#### be4_getBlockTransactionCountByNumber
+### be4_getBlockTransactionCountByNumber
 Returns the number of transactions in a block matching the given block number.
 
 **Parameters**
 `QUANTITY|TAG` - integer of a block number, or the string `"earliest"`, `"latest"` or `"pending"`, as in the [default block parameter](#the-default-block-parameter)
-
 
 **Example Parameters**
 ~~~js
@@ -376,9 +572,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getBlockTransactionCountB
   ]
 }
 ~~~
+***
 
-___
-#### be4_sendRawTransaction
+### be4_sendRawTransaction
 Creates new message call transaction or a contract creation for signed transaction.
 
 **Parameters**
@@ -400,7 +596,7 @@ Use [be4_getTransactionReceipt](#be4_gettransactionreceipt) to get result of tra
 **Example**
 ~~~js
 // Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_sendRawTransaction", "params": [{see avobe}], "id": 32}'
+curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_sendRawTransaction", "params": [{see above}], "id": 32}'
 
 // Result
 {
@@ -411,9 +607,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_sendRawTransaction", "par
   ]
 }
 ~~~
+***
 
-___
-#### be4_getBlockByHash
+### be4_getBlockByHash
 Returns information about a block by hash.
 
 **Parameters**
@@ -490,9 +686,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getBlockByHash", "params"
   ]
 }
 ~~~
+***
 
-___
-#### be4_getBlockByNumber
+### be4_getBlockByNumber
 Returns information about a block by number.
 
 **Parameters**
@@ -561,9 +757,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getBlockByNumber", "param
   ]
 }
 ~~~
+***
 
-___
-#### be4_getTransactionByHash
+### be4_getTransactionByHash
 Returns the information about a transaction by transaction hash.
 
 **Parameters**
@@ -630,86 +826,10 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionByHash", "p
   ]
 }
 ~~~
+***
 
-___
-#### be4_getTransactionsByAddress
-Returns the transaction history of given address.
 
-**Parameters**
-1. `DATA` - address to check history.
-1. `Boolean` - If `true` it returns array of tx object, or `false` it returns array of tx hashes.
-
-**Example Parameters**
-~~~js
-params:[
-    "0xe9f5e6d433316e4abfeff8c40ac405b735129501", true
-]
-~~~
-
-**Returns**
-Array of tx information. 
-For tx object, See [be4_getTransactionByHash](#be4_gettransactionbyhash)
-
-**Example**
-~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionsByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
-
-// result if 2nd parameter is true
-{
-  "jsonrpc": "2.0",
-  "id": 32,
-  "result": [
-    {
-      "hash": "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
-      "chain": "0x00",
-      "version": "0x00",
-      "timestamp": "0x5db2c4eb",
-      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
-      "to": "0xdb5e402f70b4f9a1b3d09ba9341ffa393823b71b",
-      "value": "0x3b9aca00",
-      "gas": "0x00",
-      "nonce": "0x01",
-      "input": "",
-      "extra": "",
-      "v": "0x01",
-      "r": "0x10186e3715a4c93084d619237bb8b0395e4d29c94b093fd1bcba21e1332ba408",
-      "s": "0x29556e35b26de22e4181f13690270243701fdb8f074cfcbc8043c713b918442d",
-      "size": "0x6b"
-    },
-    {
-      "hash": "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0",
-      "chain": "0x00",
-      "version": "0x00",
-      "timestamp": "0x5db2c40b",
-      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
-      "to": "0xe9f5e6d433316e4abfeff8c40ac405b735129501",
-      "value": "0x3b9aca00",
-      "gas": "0x00",
-      "nonce": "0x00",
-      "input": "",
-      "extra": "",
-      "v": "0x01",
-      "r": "0xa092b41525f9082cd36426c28c80070356e11089fb20ebd1561e775ce2507ecc",
-      "s": "0x61adca608288af6272dc8e7504f9707e06683aa5678e10516e4941bb03da0191",
-      "size": "0x6b"
-    }
-  ]
-}
-
-// result if 2nd parameter is false
-{
-  "jsonrpc": "2.0",
-  "id": 32,
-  "result": [
-    "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
-    "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0"
-  ]
-}
-~~~
-
-___
-#### be4_getTransactionByBlockHashAndIndex
+### be4_getTransactionByBlockHashAndIndex
 Returns the information about a transaction by block hash and transaction index position.
 
 **Parameters**
@@ -733,9 +853,9 @@ See [be4_getTransactionByHash](#be4_gettransactionbyhash)
 curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionByBlockHashAndIndex", "params": ["0xfc205eea221ce9ac3e616f97b048e2a39838b6475fd886922a743b0dbe6ec5a7", "0x00"], "id": 32}'
 ~~~
 Result See [be4_getTransactionByHash](#be4_gettransactionbyhash)
+***
 
-___
-#### be4_getTransactionByBlockNumberAndIndex
+### be4_getTransactionByBlockNumberAndIndex
 Returns the information about a transaction by block number and transaction index position.
 
 **Parameters**
@@ -759,9 +879,9 @@ See [be4_getTransactionByHash](#be4_gettransactionbyhash)
 curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionByBlockNumberAndIndex", "params": ["0x63", "0x00"], "id": 32}'
 ~~~
 Result See [be4_getTransactionByHash](#be4_gettransactionbyhash)
+***
 
-___
-#### be4_getTransactionReceipt
+### be4_getTransactionReceipt
 Returns the receipt of a transaction by transaction hash.
 **Note** That the receipt is not available for pending transactions.
 
@@ -829,9 +949,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionReceipt", "
   ]
 }
 ~~~
+***
 
-___
-#### be4_pendingTransactions
+### be4_pendingTransactions
 Returns the pending transactions list.
 
 **Parameters**
@@ -870,8 +990,78 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_pendingTransactions", "pa
   ]
 }
 ~~~
+***
 
-#### cyprus_coinbase
+### be4_getTransactionsByAddress
+Returns the transaction history of given address.
+
+**Parameters**
+1. `DATA` - address to check history.
+1. `DATA` - Hex string of start block number. (or `latest`)
+1. `String` - Sort type ( `asc` or `desc` )
+1. `DATA` - Hex string of transaction count to retreive.
+
+**Example Parameters**
+~~~js
+params:[
+    "0xe9f5e6d433316e4abfeff8c40ac405b735129501", "latest", "desc", "0x14"
+]
+~~~
+
+**Returns**
+Array of tx information. 
+For tx object, See [be4_getTransactionByHash](#be4_gettransactionbyhash)
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "be4_getTransactionsByAddress", "params": [{See above}], "id": 32}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [
+    {
+      "hash": "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
+      "chain": "0x00",
+      "version": "0x00",
+      "timestamp": "0x5db2c4eb",
+      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
+      "to": "0xdb5e402f70b4f9a1b3d09ba9341ffa393823b71b",
+      "value": "0x3b9aca00",
+      "gas": "0x00",
+      "nonce": "0x01",
+      "input": "",
+      "extra": "",
+      "v": "0x01",
+      "r": "0x10186e3715a4c93084d619237bb8b0395e4d29c94b093fd1bcba21e1332ba408",
+      "s": "0x29556e35b26de22e4181f13690270243701fdb8f074cfcbc8043c713b918442d",
+      "size": "0x6b"
+    },
+    {
+      "hash": "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0",
+      "chain": "0x00",
+      "version": "0x00",
+      "timestamp": "0x5db2c40b",
+      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
+      "to": "0xe9f5e6d433316e4abfeff8c40ac405b735129501",
+      "value": "0x3b9aca00",
+      "gas": "0x00",
+      "nonce": "0x00",
+      "input": "",
+      "extra": "",
+      "v": "0x01",
+      "r": "0xa092b41525f9082cd36426c28c80070356e11089fb20ebd1561e775ce2507ecc",
+      "s": "0x61adca608288af6272dc8e7504f9707e06683aa5678e10516e4941bb03da0191",
+      "size": "0x6b"
+    }
+  ]
+}
+~~~
+***
+
+### cyprus_coinbase
 Returns the bridge coinbase address.
 
 **Parameters**
@@ -894,9 +1084,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_coinbase", "params": [
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_blockNumber
+### cyprus_blockNumber
 Returns the number of most recent block.
 
 **Parameters**
@@ -919,9 +1109,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_blockNumber", "params"
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBalance
+### cyprus_getBalance
 Returns the balance of the account of given address.
 
 **Parameters**
@@ -952,9 +1142,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBalance", "params":
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBalanceByUid
+### cyprus_getBalanceByUid
 Returns the balance of the account of given Game.Uid.
 
 **Parameters**
@@ -985,9 +1175,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBalanceByUid", "par
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getTransactionCount
+### cyprus_getTransactionCount
 Returns the number of transactions *sent* from an address. a.k.a `nonce`
 
 **Parameters**
@@ -1018,9 +1208,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionCount", 
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getTransactionCountByUid
+### cyprus_getTransactionCountByUid
 Returns the number of transactions *sent* from an Game.Uid. a.k.a `nonce`
 
 **Parameters**
@@ -1051,9 +1241,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionCountByU
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBlockTransactionCountByHash
+### cyprus_getBlockTransactionCountByHash
 Returns the number of transactions in a block matching the given block hash.
 
 **Parameters**
@@ -1083,14 +1273,13 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBlockTransactionCou
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBlockTransactionCountByNumber
+### cyprus_getBlockTransactionCountByNumber
 Returns the number of transactions in a block matching the given block number.
 
 **Parameters**
 `QUANTITY|TAG` - integer of a block number, or the string `"earliest"`, `"latest"` or `"pending"`, as in the [default block parameter](#the-default-block-parameter)
-
 
 **Example Parameters**
 ~~~js
@@ -1116,9 +1305,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBlockTransactionCou
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_sendTransferTransaction
+### cyprus_sendTransferTransaction
 Creates a signed cyprus transaction for transfer.
 
 **Parameters**
@@ -1139,7 +1328,7 @@ Use [cyprus_getTransactionReceipt](#cyprus_gettransactionreceipt) to get result 
 **Example**
 ~~~js
 // Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendTransferTransaction", "params": [{see avobe}], "id": 32}'
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendTransferTransaction", "params": [{see above}], "id": 32}'
 
 // Result
 {
@@ -1150,9 +1339,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendTransferTransactio
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_sendWithdrawTransaction
+### cyprus_sendWithdrawTransaction
 Creates a signed cyprus transaction for withdraw.
 
 **Parameters**
@@ -1173,7 +1362,7 @@ Use [cyprus_getTransactionReceipt](#cyprus_gettransactionreceipt) to get result 
 **Example**
 ~~~js
 // Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendWithdrawTransaction", "params": [{see avobe}], "id": 32}'
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendWithdrawTransaction", "params": [{see above}], "id": 32}'
 
 // Result
 {
@@ -1184,9 +1373,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_sendWithdrawTransactio
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBlockByHash
+### cyprus_getBlockByHash
 Returns information about a block by hash.
 
 **Parameters**
@@ -1261,9 +1450,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBlockByHash", "para
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getBlockByNumber
+### cyprus_getBlockByNumber
 Returns information about a block by number.
 
 **Parameters**
@@ -1331,9 +1520,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getBlockByNumber", "pa
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getTransactionByHash
+### cyprus_getTransactionByHash
 Returns the information about a transaction by transaction hash.
 
 **Parameters**
@@ -1400,112 +1589,9 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByHash",
   ]
 }
 ~~~
+***
 
-___
-#### cyprus_getTransactionsByAddress
-Returns the transaction history of given address.
-
-**Parameters**
-1. `DATA` - address to check history.
-1. `Boolean` - If `true` it returns array of tx object, or `false` it returns array of tx hashes.
-
-**Example Parameters**
-~~~js
-params:[
-    "0xe9f5e6d433316e4abfeff8c40ac405b735129501", true
-]
-~~~
-
-**Returns**
-Array of tx information associated with given address. 
-For tx object, See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
-
-**Example**
-~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionsByAddress", "params": ["0xe9f5e6d433316e4abfeff8c40ac405b735129501", true], "id": 32}'
-
-// result if 2nd parameter is true
-{
-  "jsonrpc": "2.0",
-  "id": 32,
-  "result": [
-    {
-      "hash": "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
-      "chain": "0x00",
-      "version": "0x00",
-      "timestamp": "0x5db2c4eb",
-      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
-      "to": "0xdb5e402f70b4f9a1b3d09ba9341ffa393823b71b",
-      "value": "0x3b9aca00",
-      "gas": "0x00",
-      "nonce": "0x01",
-      "input": "",
-      "extra": "",
-      "v": "0x01",
-      "r": "0x10186e3715a4c93084d619237bb8b0395e4d29c94b093fd1bcba21e1332ba408",
-      "s": "0x29556e35b26de22e4181f13690270243701fdb8f074cfcbc8043c713b918442d",
-      "size": "0x6b"
-    },
-    {
-      "hash": "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0",
-      "chain": "0x00",
-      "version": "0x00",
-      "timestamp": "0x5db2c40b",
-      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
-      "to": "0xe9f5e6d433316e4abfeff8c40ac405b735129501",
-      "value": "0x3b9aca00",
-      "gas": "0x00",
-      "nonce": "0x00",
-      "input": "",
-      "extra": "",
-      "v": "0x01",
-      "r": "0xa092b41525f9082cd36426c28c80070356e11089fb20ebd1561e775ce2507ecc",
-      "s": "0x61adca608288af6272dc8e7504f9707e06683aa5678e10516e4941bb03da0191",
-      "size": "0x6b"
-    }
-  ]
-}
-
-// result if 2nd parameter is false
-{
-  "jsonrpc": "2.0",
-  "id": 32,
-  "result": [
-    "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
-    "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0"
-  ]
-}
-~~~
-
-___
-#### cyprus_getTransactionsByUid
-Returns the transaction history of given uid.
-
-**Parameters**
-1. `String` - uid to check history.
-1. `Boolean` - If `true` it returns array of tx object, or `false` it returns array of tx hashes.
-
-**Example Parameters**
-~~~js
-params:[
-    "userid@bryllite.com", true
-]
-~~~
-
-**Returns**
-Array of tx information associated with given uid. 
-For tx object, See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
-
-**Example**
-~~~js
-// Request
-curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByUid", "params": ["userid@bryllite.com", true], "id": 32}'
-~~~
-Result See [cyprus_getTransactionsByAddress](#cyprus_gettransactionsbyaddress)
-
-___
-#### cyprus_getTransactionByBlockHashAndIndex
+### cyprus_getTransactionByBlockHashAndIndex
 Returns the information about a transaction by block hash and transaction index position.
 
 **Parameters**
@@ -1529,9 +1615,9 @@ See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
 curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByBlockHashAndIndex", "params": ["0x89c11a7d8e927431d453f46c0ad1cfbbd50e39aac450d907d1b8768667d01a0c", "0x00"], "id": 32}'
 ~~~
 Result See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
+***
 
-___
-#### cyprus_getTransactionByBlockNumberAndIndex
+### cyprus_getTransactionByBlockNumberAndIndex
 Returns the information about a transaction by block number and transaction index position.
 
 **Parameters**
@@ -1555,9 +1641,9 @@ See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
 curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByBlockNumberAndIndex", "params": ["0x63", "0x00"], "id": 32}'
 ~~~
 Result see [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
+***
 
-___
-#### cyprus_getTransactionReceipt
+### cyprus_getTransactionReceipt
 Returns the receipt of a transaction by transaction hash.
 **Note** That the receipt is not available for pending transactions.
 
@@ -1625,4 +1711,285 @@ curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionReceipt"
   ]
 }
 ~~~
+***
 
+### cyprus_getTransactionsByAddress
+Returns the transaction history of given address.
+
+**Parameters**
+1. `DATA` - address to check history.
+1. `DATA` - Hex string of start block number. (or `latest`)
+1. `String` - Sort type ( `asc` or `desc` )
+1. `DATA` - Hex string of transaction count to retreive.
+
+**Example Parameters**
+~~~js
+params:[
+    "0xe9f5e6d433316e4abfeff8c40ac405b735129501", "latest", "desc", "0x14"
+]
+~~~
+
+**Returns**
+Array of tx information associated with given address. 
+For tx object, See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
+
+**Example**
+~~~js
+// Request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionsByAddress", "params": [{See above}], "id": 32}'
+
+// response
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [
+    {
+      "hash": "0x3c48c66329c426380ab945711dcdba4c52ee92ffea64171c0bf197310ad90f5b",
+      "chain": "0x00",
+      "version": "0x00",
+      "timestamp": "0x5db2c4eb",
+      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
+      "to": "0xdb5e402f70b4f9a1b3d09ba9341ffa393823b71b",
+      "value": "0x3b9aca00",
+      "gas": "0x00",
+      "nonce": "0x01",
+      "input": "",
+      "extra": "",
+      "v": "0x01",
+      "r": "0x10186e3715a4c93084d619237bb8b0395e4d29c94b093fd1bcba21e1332ba408",
+      "s": "0x29556e35b26de22e4181f13690270243701fdb8f074cfcbc8043c713b918442d",
+      "size": "0x6b"
+    },
+    {
+      "hash": "0x9d6446ab8fffaea6feb949c97a6f87d84b6f029b049a6da12b6aee2ed7f704a0",
+      "chain": "0x00",
+      "version": "0x00",
+      "timestamp": "0x5db2c40b",
+      "from": "0x2b8c9ac4d8783e0c16c950e1a6c0b4f73eb7f294",
+      "to": "0xe9f5e6d433316e4abfeff8c40ac405b735129501",
+      "value": "0x3b9aca00",
+      "gas": "0x00",
+      "nonce": "0x00",
+      "input": "",
+      "extra": "",
+      "v": "0x01",
+      "r": "0xa092b41525f9082cd36426c28c80070356e11089fb20ebd1561e775ce2507ecc",
+      "s": "0x61adca608288af6272dc8e7504f9707e06683aa5678e10516e4941bb03da0191",
+      "size": "0x6b"
+    }
+  ]
+}
+~~~
+***
+
+### cyprus_getTransactionsByUid
+Returns the transaction history of given uid.
+
+**Parameters**
+1. `String` - uid to check history.
+1. `DATA` - Hex string of start block number. (or `latest`)
+1. `String` - Sort type ( `asc` or `desc` )
+1. `DATA` - Hex string of transaction count to retreive.
+
+**Example Parameters**
+~~~js
+params:[
+    "userid@bryllite.com", "latest", "desc", "0x14"
+]
+~~~
+
+**Returns**
+Array of tx information associated with given uid. 
+For tx object, See [cyprus_getTransactionByHash](#cyprus_gettransactionbyhash)
+
+**Example**
+~~~js
+// Request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getTransactionByUid", "params": [{See above}], "id": 32}'
+~~~
+Result See [cyprus_getTransactionsByAddress](#cyprus_gettransactionsbyaddress)
+***
+
+### cyprus_getUserKeyExportToken
+Returns the token for exporting game user's private key.
+**Note** This API should be called by game server.
+**Note** Key export token must be encrypted when it is sent to the game client.
+
+**Parameters**
+1. `DATA` - uid of the game user whose keys are to be exported
+1. `DATA` - signature signed by game server's private key.
+
+**Example Parameters**
+~~~js
+params:[
+    "testuser@bryllite.com", "0xdad7b6baf280ef8bf98e9a33fc19230820cd0ea4459210ddb8e821eed1df9d62"
+]
+~~~
+
+**Returns**
+1. `DATA` - user key export token
+
+**Example**
+~~~js
+// Request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getUserKeyExportToken", "params": [{See above}], "id": 32}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [ 
+    "0x5e11bb6e24fb609a51b0a550c9cd223f1e33fe5c36b3607283ae761eef009566" 
+  ]
+}
+~~~
+***
+
+### cyprus_getUserKey
+Returns the encrypted private key of the game user using the key export token.
+**Note** You can decrypt the private key using ECDH/AES.
+**Note** Both private keys to be used for encryption/decryption are temporary keys used once.
+**Note** This API should be called by Wallet Application
+
+**Parameters**
+1. `DATA` - key export token
+1. `DATA` - The public key to be used for private key encryption/decryption
+
+**Example Parameters**
+~~~js
+params:[
+    "0x5e11bb6e24fb609a51b0a550c9cd223f1e33fe5c36b3607283ae761eef009566", "0x0304ef041e9b4a80048c4edcdaf3dc2e04b46e207aff9f97f82d5888a1d2bdd808"
+]
+~~~
+
+**Returns**
+1. `DATA` - encrypted user's private key
+1. `DATA` - The public key used to encrypt the private key
+
+**Example**
+~~~js
+// Request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getUserKey", "params": [{See above}], "id": 32}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [ 
+    "0xedc39396afc66271625eb41e507f08c8f30867113be4d14540a76fa0bc03d03e6f9d93e26ed8d04bd0f02e9079dffebe", "0x03cb3e4f7589fff31fda286c8bd30034de064450be0ebc2c1eda29971c84b58dbc" 
+  ]
+}
+~~~
+***
+
+### cyprus_getPoATokenSeed
+Returns the encrypted token seed for proof-of-attendance.
+**Note** This API should be called by game server.
+**Note** You can decrypt token seed with the game server's secret key.
+
+**Parameters**
+1. `DATA` - timestamp
+1. `DATA` - signature signed by game server's key.
+
+**Example Parameters**
+~~~js
+params:[
+    "0x5e119e6b", "0xdad7b6baf280ef8bf98e9a33fc19230820cd0ea4459210ddb8e821eed1df9d62"
+]
+~~~
+
+**Returns**
+`DATA` - encrypted token seed for proof-of-attendance
+
+**Example**
+~~~js
+// Request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getPoATokenSeed", "params": [{See above}], "id": 32}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [ 
+    "0xfb49e6d580cfc98b562b47e7d92d60e147f25e25603b4bfdeb122bfef570ae0d" 
+  ]
+}
+~~~
+***
+
+### cyprus_getAddressByUid
+Returns game user's address by uid.
+
+**Parameters**
+1. `String` - game user's uid
+
+**Returns**
+`DATA` - Address of game user.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getAddressByUid", "params": ["testuser@bryllite.com"], "id": 32}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [ 
+    "0x2413598b2be1aa9de14d4c69541933a96cd9b346" 
+  ]
+}
+~~~
+***
+
+### cyprus_getUidByAddress
+Returns game user's uid by address.
+
+**Parameters**
+1. `DATA` - Address of game user.
+
+**Returns**
+`String` - `Uid` of game user. `null` if address not exists.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "cyprus_getUidByAddress", "params": ["0x2413598b2be1aa9de14d4c69541933a96cd9b346"], "id": 32}'
+
+// Result
+{
+  "jsonrpc": "2.0",
+  "id": 32,
+  "result": [ 
+    "testuser@bryllite.com" 
+  ]
+}
+~~~
+***
+
+### poa_response
+Send PoA response to bridge service.
+**NOTE** This request should be called through websocket.
+
+**Parameters**
+1. `DATA` - string of uid.
+1. `DATA` - hex string of user address.
+1. `DATA` - base64 string of access token.
+
+**Retruns**
+`Notification` - notification json-rpc object `poa_result`
+* `String` - error message if exists.
+
+**Example**
+~~~js
+// request
+curl -X POST --data '{"jsonrpc": "2.0", "method": "poa_response", "params": ["jade", "0x60ffc41642b54c941d9d30388eabe108c734fad4", "XhBnUkvLuwK69H6fsFZ3LhwmeMg="], "id": 0}'
+
+// response ( notification )
+{
+  "jsonrpc": "2.0",
+  "method": "poa_result",
+  "params": ["accessToken not acceptable"]
+}
+~~~
+***
